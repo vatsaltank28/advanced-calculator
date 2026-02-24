@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <!-- DISPLAY -->
+    <input type="text" id="display" disabled>
+
+    <!-- HISTORY PANEL -->
+    <div class="history">
+
+    <div class="history-header">
+        <h3>History</h3>
+        <button onclick="clearHistory()" class="clear-history">
+            Clear
+        </button>
+    </div>
+
+    <ul id="historyList"></ul>
+
+</div>
+
+    <div class="buttons">
+
+    <!-- ROW 1 -->
+    <button onclick="clearDisplay()" class="clear">C</button>
+    <button onclick="backspace()" class="backspace">⌫</button>
+
+    <!-- ROW 2 -->
+    <button onclick="addValue('%')" class="operator">%</button>
+    <button onclick="addValue('/')" class="operator">÷</button>
+    <button onclick="addValue('*')" class="operator">×</button>
+    <button onclick="addValue('-')" class="operator">-</button>
+
+    <!-- ROW 3 -->
+    <button onclick="addValue('7')">7</button>
+    <button onclick="addValue('8')">8</button>
+    <button onclick="addValue('9')">9</button>
+    <button onclick="addValue('+')" class="operator">+</button>
+
+    <!-- ROW 4 -->
+    <button onclick="addValue('4')">4</button>
+    <button onclick="addValue('5')">5</button>
+    <button onclick="addValue('6')">6</button>
+    <button onclick="calculate()" class="equal">=</button>
+
+    <!-- ROW 5 -->
+    <button onclick="addValue('1')">1</button>
+    <button onclick="addValue('2')">2</button>
+    <button onclick="addValue('3')">3</button>
+    <button onclick="addValue('.')">.</button>
+
+    <!-- ROW 6 -->
+    <button onclick="addValue('0')" style="grid-column: span 4;">0</button>
+
+</div>
+
+</div>
+
+<!-- JS Link -->
+<script src="script.js"></script>
+
+</body>
+</html>
