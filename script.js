@@ -1,196 +1,85 @@
-/* =========================
-   DISPLAY INPUT FUNCTIONS
-========================= */
+/* BASIC INPUT */
 
-/* Add value to display */
-function addValue(value) {
-    document.getElementById("display").value += value;
+function addValue(v) {
+    document.getElementById("display").value += v;
 }
 
-/* Clear display */
 function clearDisplay() {
     document.getElementById("display").value = "";
 }
 
-/* Backspace */
 function backspace() {
-    let current =
-        document.getElementById("display").value;
-
+    let val = document.getElementById("display").value;
     document.getElementById("display").value =
-        current.slice(0, -1);
+        val.slice(0, -1);
 }
 
 
-/* =========================
-   CALCULATE FUNCTION
-========================= */
+/* TOGGLE SCIENTIFIC */
+
+function toggleScientific() {
+
+    const panel =
+        document.getElementById("scientificPanel");
+
+    if (panel.style.display === "grid") {
+        panel.style.display = "none";
+    } else {
+        panel.style.display = "grid";
+    }
+}
+
+
+/* CALCULATE (Degree Mode + Rounding) */
 
 function calculate() {
 
-    let display =
-        document.getElementById("display");
+    let display = document.getElementById("display");
+    let exp = display.value;
 
-    let expression = display.value;
-
-    if (expression === "") return;
+    if (exp === "") return;
 
     try {
 
-        /* Convert % into /100 */
-        expression = expression.replace(
-            /(\d+)%/g,
-            "($1/100)"
+        /* Percentage */
+        exp = exp.replace(/(\d+)%/g, "($1/100)");
+
+        /* Scientific conversions */
+        exp = exp.replace(
+            /sin\(([^)]+)\)/g,
+            "Math.sin(($1)*Math.PI/180)"
         );
 
-        let result = eval(expression);
+        exp = exp.replace(
+            /cos\(([^)]+)\)/g,
+            "Math.cos(($1)*Math.PI/180)"
+        );
 
-        if (!isFinite(result)) {
-            throw "Error";
-        }
+        exp = exp.replace(
+            /tan\(([^)]+)\)/g,
+            "Math.tan(($1)*Math.PI/180)"
+        );
 
-        /* Add to history */
-        addToHistory(display.value + " = " + result);
+        exp = exp.replace(
+            /log\(([^)]+)\)/g,
+            "Math.log10($1)"
+        );
+
+        exp = exp.replace(
+            /sqrt\(([^)]+)\)/g,
+            "Math.sqrt($1)"
+        );
+
+        let result = eval(exp);
+
+        /* Proper Rounding */
+        result = parseFloat(result.toFixed(8));
 
         display.value = result;
 
     } catch {
 
         display.value = "Error";
-
-        setTimeout(() => {
-            clearDisplay();
-        }, 1500);
+        setTimeout(clearDisplay, 1500);
     }
 }
-
-
-/* =========================
-   HISTORY FUNCTIONS
-========================= */
-
-/* Add entry to history */
-function addToHistory(entry) {
-
-    const list =
-        document.getElementById("historyList");
-
-    const li =
-        document.createElement("li");
-
-    li.textContent = entry;
-
-    /* Click history → reuse */
-    li.onclick = function() {
-
-        let expression =
-            entry.split("=")[0].trim();
-
-        document.getElementById("display").value =
-            expression;
-    };
-
-    list.prepend(li);
-
-    saveHistory();
-}
-
-
-/* Save history to browser */
-function saveHistory() {
-
-    const items =
-        document.querySelectorAll("#historyList li");
-
-    let historyArray = [];
-
-    items.forEach(item => {
-        historyArray.push(item.textContent);
-    });
-
-    localStorage.setItem(
-        "calcHistory",
-        JSON.stringify(historyArray)
-    );
-}
-
-
-/* Load history on refresh */
-function loadHistory() {
-
-    const data =
-        JSON.parse(localStorage.getItem("calcHistory"));
-
-    if (!data) return;
-
-    const list =
-        document.getElementById("historyList");
-
-    data.forEach(entry => {
-
-        const li =
-            document.createElement("li");
-
-        li.textContent = entry;
-
-        li.onclick = function() {
-
-            let expression =
-                entry.split("=")[0].trim();
-
-            document.getElementById("display").value =
-                expression;
-        };
-
-        list.appendChild(li);
-    });
-}
-
-
-/* Clear history */
-function clearHistory() {
-
-    document.getElementById(
-        "historyList"
-    ).innerHTML = "";
-
-    localStorage.removeItem("calcHistory");
-}
-
-
-/* =========================
-   KEYBOARD SUPPORT
-========================= */
-
-document.addEventListener(
-    "keydown",
-    function(event) {
-
-        const key = event.key;
-
-        if (!isNaN(key) || "+-*/.%".includes(key)) {
-            addValue(key);
-        }
-
-        else if (key === "Enter") {
-            calculate();
-        }
-
-        else if (key === "Backspace") {
-            backspace();
-        }
-
-        else if (key === "Escape") {
-            clearDisplay();
-        }
-    }
-);
-
-
-/* =========================
-   LOAD HISTORY ON START
-========================= */
-
-window.onload = function() {
-    loadHistory();
-};

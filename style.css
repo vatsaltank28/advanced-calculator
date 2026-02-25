@@ -10,22 +10,24 @@ body {
     align-items: center;
     height: 100vh;
     background: #0f172a;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial;
 }
 
+/* Calculator Box */
 .calculator {
     background: #1e293b;
     padding: 25px;
     border-radius: 16px;
-    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+     width: 340px;
+    color: white;
 }
 
-/* DISPLAY */
+/* Display */
 #display {
     width: 100%;
-    height: 60px;
-    margin-bottom: 15px;
-    font-size: 24px;
+    height: 70px;
+    margin: 15px 0;
+    font-size: 26px;
     text-align: right;
     padding: 12px;
     border: none;
@@ -35,86 +37,62 @@ body {
     font-weight: bold;
 }
 
-/* HISTORY PANEL */
-/* HISTORY PANEL — VISIBILITY FIX */
+/* Toggle Button */
+.toggle-btn {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
 
-.history {
-    background: #e2e8f0;      /* Light background */
-    padding: 12px;
+/* Scientific Panel */
+.scientific {
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.scientific button {
+    height: 55px;
+    border: none;
     border-radius: 10px;
-    margin-bottom: 20px;
-    max-height: 120px;
-    overflow-y: auto;
-    border: 1px solid #94a3b8;
+    background: #6366f1;
+    color: white;
 }
 
-.history h3 {
-    font-size: 14px;
-    margin-bottom: 8px;
-    color: #0f172a;           /* Dark heading */
-}
-
-.history ul {
-    list-style: none;
-    font-size: 13px;
-}
-
-.history li {
-    padding: 6px 4px;
-    border-bottom: 1px solid #cbd5e1;
-    color: #0f172a;           /* Dark readable text */
-    font-weight: 500;
-}
-/* BUTTON GRID */
+/* Basic Buttons */
 .buttons {
     display: grid;
-    grid-template-columns: repeat(4, 70px);
+    grid-template-columns: repeat(4, 1fr);
     gap: 12px;
 }
 
 button {
-    height: 55px;
-    font-size: 18px;
+    height: 65px;
+    font-size: 20px;
     border: none;
     border-radius: 10px;
     background: #334155;
     color: white;
     cursor: pointer;
-    transition: 0.2s;
 }
 
 button:hover {
     background: #38bdf8;
     color: black;
-    transform: scale(1.05);
 }
 
-/* SPECIAL BUTTON COLORS */
 .operator { background: #0ea5e9; }
 .equal { background: #22c55e; }
-.clear { background: #ef4444; grid-column: span 2; }
-.backspace { background: #f59e0b; grid-column: span 2; }
-button[style] {
-    background: #334155;
-}
-/* HISTORY HEADER */
-.history-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-}
-
-.clear-history {
+.clear,
+.backspace {
     background: #ef4444;
-    color: white;
-    border: none;
-    padding: 4px 10px;
-    font-size: 12px;
-    border-radius: 6px;
-    cursor: pointer;
 }
 
-.clear-history:hover {
-    background: #dc2626;
+.zero {
+    grid-column: span 2;
 }

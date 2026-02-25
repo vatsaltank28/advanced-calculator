@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Advanced Calculator</title>
+    <title>Scientific Calculator</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- CSS Link -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,61 +10,66 @@
 
 <div class="calculator">
 
-    <!-- DISPLAY -->
+    <h2>Scientific Calculator</h2>
+
+    <!-- Toggle Scientific -->
+    <button onclick="toggleScientific()" class="toggle-btn">
+        Scientific Mode
+    </button>
+
+    <!-- Display -->
     <input type="text" id="display" disabled>
 
-    <!-- HISTORY PANEL -->
-    <div class="history">
+    <!-- Scientific Panel -->
+    <div id="scientificPanel" class="scientific">
 
-    <div class="history-header">
-        <h3>History</h3>
-        <button onclick="clearHistory()" class="clear-history">
-            Clear
-        </button>
+        <button onclick="addValue('sin(')">sin</button>
+        <button onclick="addValue('cos(')">cos</button>
+        <button onclick="addValue('tan(')">tan</button>
+        <button onclick="addValue('log(')">log</button>
+
+        <button onclick="addValue('sqrt(')">√</button>
+        <button onclick="addValue('(')">(</button>
+        <button onclick="addValue(')')">)</button>
+        <button onclick="addValue('**2')">x²</button>
+
     </div>
 
-    <ul id="historyList"></ul>
-
-</div>
-
+    <!-- Basic Buttons -->
     <div class="buttons">
 
-    <!-- ROW 1 -->
+    <!-- Row 1 -->
     <button onclick="clearDisplay()" class="clear">C</button>
     <button onclick="backspace()" class="backspace">⌫</button>
-
-    <!-- ROW 2 -->
     <button onclick="addValue('%')" class="operator">%</button>
     <button onclick="addValue('/')" class="operator">÷</button>
-    <button onclick="addValue('*')" class="operator">×</button>
-    <button onclick="addValue('-')" class="operator">-</button>
 
-    <!-- ROW 3 -->
+    <!-- Row 2 -->
     <button onclick="addValue('7')">7</button>
     <button onclick="addValue('8')">8</button>
     <button onclick="addValue('9')">9</button>
-    <button onclick="addValue('+')" class="operator">+</button>
+    <button onclick="addValue('*')" class="operator">×</button>
 
-    <!-- ROW 4 -->
+    <!-- Row 3 -->
     <button onclick="addValue('4')">4</button>
     <button onclick="addValue('5')">5</button>
     <button onclick="addValue('6')">6</button>
-    <button onclick="calculate()" class="equal">=</button>
+    <button onclick="addValue('-')" class="operator">-</button>
 
-    <!-- ROW 5 -->
+    <!-- Row 4 -->
     <button onclick="addValue('1')">1</button>
     <button onclick="addValue('2')">2</button>
     <button onclick="addValue('3')">3</button>
+    <button onclick="addValue('+')" class="operator">+</button>
+
+    <!-- Row 5 -->
+    <button onclick="addValue('0')" class="zero">0</button>
     <button onclick="addValue('.')">.</button>
-
-    <!-- ROW 6 -->
-    <button onclick="addValue('0')" style="grid-column: span 4;">0</button>
+    <button onclick="calculate()" class="equal">=</button>
 
 </div>
-
 </div>
 
-<!-- JS Link -->
 <script src="script.js"></script>
 
 </body>
